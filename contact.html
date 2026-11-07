@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact AMS Logistics for a freight transportation quote request.">
+<meta name="theme-color" content="#10243D">
+<title>Contact | AMS Logistics LLC</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+<div class="nav-container">
+<a href="index.html" class="logo" aria-label="AMS Logistics Home">
+<img src="images/logo.svg" alt="AMS Logistics">
+</a>
+<button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
+aria-expanded="false" aria-controls="nav-menu">☰</button>
+<nav class="nav-menu" id="nav-menu">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="fleet.html">Fleet</a>
+<a href="service-areas.html">Service Areas</a>
+<a href="contact.html" class="active">Contact</a>
+<a href="index.html#quote-form" class="nav-cta">Request a Quote</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="page-hero">
+<div class="container">
+<span class="eyebrow eyebrow-light">CONTACT US</span>
+<h1>Let's Discuss Your Shipment.</h1>
+<p>
+Provide your shipment details to start a transportation
+quote request.
+</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container contact-layout">
+
+<aside class="contact-information">
+<span class="eyebrow">GET IN TOUCH</span>
+<h2 class="section-title">Contact Information</h2>
+<p class="section-description">
+Use the sample contact details below for this
+portfolio demonstration.
+</p>
+
+<div class="contact-info-item">
+<span class="contact-info-label">EMAIL</span>
+<a href="mailto:quotes@amslogistics.example">
+quotes@amslogistics.example
+</a>
+</div>
+
+<div class="contact-info-item">
+<span class="contact-info-label">PHONE</span>
+<a href="tel:+12025550147">+1 (202) 555-0147</a>
+</div>
+
+<div class="contact-info-item">
+<span class="contact-info-label">COVERAGE</span>
+<p>United States — Nationwide concept</p>
+</div>
+
+<div class="demo-contact-notice">
+<strong>Portfolio demonstration</strong>
+<p>
+AMS Logistics LLC and the contact details shown
+here are fictional placeholders. They are not
+real business contact channels.
+</p>
+</div>
+</aside>
+
+<div class="contact-form-panel" id="quote-form">
+<span class="eyebrow">REQUEST A QUOTE</span>
+<h2>Shipment Details</h2>
+<p class="contact-form-intro">
+Complete the following steps to provide your
+transportation requirements.
+</p>
+
+<div class="form-progress">
+<div class="form-progress-track">
+<div class="form-progress-fill" id="form-progress-fill"></div>
+</div>
+<div class="form-progress-labels">
+<span class="form-progress-label active" data-progress-label="1">
+1. Contact & Route
+</span>
+<span class="form-progress-label" data-progress-label="2">
+2. Shipment Details
+</span>
+</div>
+</div>
+
+<form name="quote-request-contact" method="POST"
+data-netlify="true" netlify-honeypot="bot-field"
+data-quote-form>
+
+<input type="hidden" name="form-name" value="quote-request-contact">
+
+<p class="hidden-field">
+<label>Do not fill this out:
+<input name="bot-field">
+</label>
+</p>
+
+<div class="form-step" data-form-step="1">
+<h3>Contact and Route</h3>
+
+<div class="form-field">
+<label for="full-name">Full Name *</label>
+<input type="text" id="full-name" name="full-name"
+autocomplete="name" required>
+</div>
+
+<div class="form-field">
+<label for="company-name">Company Name</label>
+<input type="text" id="company-name" name="company-name"
+autocomplete="organization">
+</div>
+
+<div class="form-field">
+<label for="business-email">Business Email *</label>
+<input type="email" id="business-email" name="business-email"
+autocomplete="email" required>
+</div>
+
+<div class="form-field">
+<label for="phone">Phone Number *</label>
+<input type="tel" id="phone" name="phone"
+autocomplete="tel" required>
+</div>
+
+<div class="form-field">
+<label for="pickup-location">Pickup Location *</label>
+<input type="text" id="pickup-location" name="pickup-location"
+placeholder="City, State or ZIP code" required>
+</div>
+
+<div class="form-field">
+<label for="delivery-location">Delivery Location *</label>
+<input type="text" id="delivery-location" name="delivery-location"
+placeholder="City, State or ZIP code" required>
+</div>
+
+<button type="button" class="btn btn-primary form-next">
+Continue to Shipment Details
+</button>
+</div>
+
+<div class="form-step" data-form-step="2" hidden>
+<h3>Shipment Details</h3>
+
+<div class="form-field">
+<label for="pickup-date">Pickup Date *</label>
+<input type="date" id="pickup-date" name="pickup-date" required>
+</div>
+
+<div class="form-field">
+<label for="vehicle-type">Vehicle Type *</label>
+<select id="vehicle-type" name="vehicle-type" required>
+<option value="">Select a vehicle</option>
+<option value="Cargo Van">Cargo Van</option>
+<option value="Sprinter Van">Sprinter Van</option>
+<option value="Box Truck">Box Truck</option>
+<option value="Straight Truck">Straight Truck</option>
+</select>
+</div>
+
+<div class="form-field">
+<label for="freight-description">Freight Description *</label>
+<textarea id="freight-description" name="freight-description"
+rows="4" required></textarea>
+</div>
+
+<div class="form-field">
+<label for="weight-dimensions">Weight / Dimensions</label>
+<input type="text" id="weight-dimensions"
+name="weight-dimensions"
+placeholder="Optional">
+</div>
+
+<div class="form-field">
+<label for="additional-instructions">Additional Instructions</label>
+<textarea id="additional-instructions"
+name="additional-instructions"
+rows="3" placeholder="Optional"></textarea>
+</div>
+
+<div class="form-actions">
+<button type="button" class="btn btn-secondary form-back">
+Back
+</button>
+<button type="submit" class="btn btn-primary">
+Submit Quote Request
+</button>
+</div>
+</div>
+</form>
+<div class="form-error" role="alert" hidden>
+Your request could not be submitted. Please try again.
+</div>
+<div class="form-success" id="form-success" hidden>
+<h3>Request Submitted</h3>
+<p>
+Your quote request has been submitted successfully.
+</p>
+</div>
+
+<p class="privacy-notice">
+Information submitted through this form is intended
+to be used to respond to quote requests.
+</p>
+</div>
