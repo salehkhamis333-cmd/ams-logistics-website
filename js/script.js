@@ -8,183 +8,203 @@ const menuToggle = document.getElementById("menu-toggle");
 const navMenu = document.getElementById("nav-menu");
 
 if (menuToggle && navMenu) {
-menuToggle.addEventListener("click", () => {
-const isOpen = navMenu.classList.toggle("active");
+    function setMenuOpen(isOpen) {
+        navMenu.classList.toggle("active", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+    }
 
-menuToggle.setAttribute("aria-expanded", String(isOpen));
-menuToggle.setAttribute(
-"aria-label",
-isOpen ? "Close navigation menu" : "Open navigation menu"
-);
+    menuToggle.addEventListener("click", () => {
+        setMenuOpen(!navMenu.classList.contains("active"));
+    });
 
-menuToggle.textContent = isOpen ? "✕" : "☰";
-});
+    navMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => setMenuOpen(false));
+    });
 
-navMenu.querySelectorAll("a").forEach(link => {
-link.addEventListener("click", () => {
-navMenu.classList.remove("active");
-menuToggle.setAttribute("aria-expanded", "false");
-menuToggle.setAttribute("aria-label", "Open navigation menu");
-menuToggle.textContent = "☰";
-});
-});
-
-document.addEventListener("keydown", event => {
-if (event.key === "Escape") {
-navMenu.classList.remove("active");
-menuToggle.setAttribute("aria-expanded", "false");
-menuToggle.setAttribute("aria-label", "Open navigation menu");
-menuToggle.textContent = "☰";
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && navMenu.classList.contains("active")) {
+            setMenuOpen(false);
+            menuToggle.focus();
+        }
+    });
 }
-});
-}
-
 
 // SECTION REVEAL ANIMATIONS
 const revealElements = document.querySelectorAll(
-"main section, .service-card, .fleet-card"
+    "main section:not(.hero-section), .service-card"
 );
 
 if (
-"IntersectionObserver" in window &&
-!window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 ) {
-const revealObserver = new IntersectionObserver(
-entries => {
-entries.forEach(entry => {
-if (entry.isIntersecting) {
-entry.target.classList.add("visible");
-revealObserver.unobserve(entry.target);
-}
-});
-},
-{ threshold: 0.12 }
-);
+    const revealObserver = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
 
-revealElements.forEach(element => {
-element.classList.add("reveal");
-revealObserver.observe(element);
-});
+    revealElements.forEach(element => {
+        element.classList.add("reveal");
+        revealObserver.observe(element);
+    });
 }
-
 
 // TWO-STEP QUOTE FORMS
 document.querySelectorAll("[data-quote-form]").forEach(form => {
-const panel = form.closest(".contact-form-panel");
-const steps = form.querySelectorAll("[data-form-step]");
-const progressFill = panel.querySelector(".form-progress-fill");
-const progressLabels = panel.querySelectorAll("[data-progress-label]");
-const successMessage = panel.querySelector(".form-success");
-const errorMessage = panel.querySelector(".form-error");
-const privacyNotice = panel.querySelector(".privacy-notice");
+    const panel = form.closest(".contact-form-panel");
+    const steps = form.querySelectorAll("[data-form-step]");
+    const progressFill = panel.querySelector(".form-progress-fill");
+    const progressLabels = panel.querySelectorAll("[data-progress-label]");
+    const successMessage = panel.querySelector(".form-success");
+    const errorMessage = panel.querySelector(".form-error");
+    const privacyNotice = panel.querySelector(".privacy-notice");
 
-let currentStep = 1;
+    const pickupDate = form.elements.namedItem("pickup-date");
+    const backButton = form.querySelector(".form-back");
+    let currentStep = 1;
 
-function showStep(stepNumber) {
-currentStep = stepNumber;
+    // Use the visitor's local calendar date, including after midnight.
+    function updateMinimumDate() {
+        const today = new Date();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+        pickupDate.min = [today.getFullYear(), month, day].join("-");
+    }
 
-steps.forEach(step => {
-step.hidden = Number(step.dataset.formStep) !== stepNumber;
-});
+    updateMinimumDate();
+    pickupDate.addEventListener("focus", updateMinimumDate);
 
-if (progressFill) {
-progressFill.style.width = stepNumber === 1 ? "50%" : "100%";
-}
+    function showStep(stepNumber) {
+        currentStep = stepNumber;
 
-progressLabels.forEach(label => {
-label.classList.toggle(
-"active",
-Number(label.dataset.progressLabel) === stepNumber
-);
-});
-}
+        steps.forEach(step => {
+            step.hidden = Number(step.dataset.formStep) !== stepNumber;
+        });
 
-function validateCurrentStep() {
-const currentStepElement = form.querySelector(
-`[data-form-step="${currentStep}"]`
-);
+        if (progressFill) {
+            progressFill.style.width = stepNumber === 1 ? "50%" : "100%";
+        }
 
-const fields = currentStepElement.querySelectorAll(
-"input, select, textarea"
-);
+        progressLabels.forEach(label => {
+            const active = Number(label.dataset.progressLabel) === stepNumber;
+            label.classList.toggle("active", active);
+            if (active) label.setAttribute("aria-current", "step");
+            else label.removeAttribute("aria-current");
+        });
+    }
 
-for (const field of fields) {
-if (!field.checkValidity()) {
-field.reportValidity();
-field.focus();
-return false;
-}
-}
+    function validateCurrentStep() {
+        updateMinimumDate();
+        const currentStepElement = form.querySelector(
+            `[data-form-step="${currentStep}"]`
+        );
 
-return true;
-}
+        const fields = currentStepElement.querySelectorAll(
+            "input, select, textarea"
+        );
 
-form.querySelector(".form-next").addEventListener("click", () => {
-if (validateCurrentStep()) {
-showStep(2);
-}
-});
+        for (const field of fields) {
+            if (!field.checkValidity()) {
+                field.reportValidity();
+                field.focus();
+                return false;
+            }
+        }
 
-form.querySelector(".form-back").addEventListener("click", () => {
-showStep(1);
-});
+        return true;
+    }
 
-form.addEventListener("submit", async event => {
-event.preventDefault();
+    function continueToShipment() {
+        if (validateCurrentStep()) {
+            showStep(2);
+            pickupDate.focus();
+        }
+    }
 
-if (!validateCurrentStep()) {
-return;
-}
+    form.querySelector(".form-next").addEventListener("click", continueToShipment);
 
-errorMessage.hidden = true;
+    backButton.addEventListener("click", () => {
+        errorMessage.hidden = true;
+        showStep(1);
+        form.elements.namedItem("full-name").focus();
+    });
 
-const submitButton = form.querySelector('button[type="submit"]');
-const originalButtonText = submitButton.textContent;
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
 
-submitButton.disabled = true;
-submitButton.textContent = "Submitting...";
+        // Enter on the first step should advance without sending a partial quote.
+        if (currentStep === 1) {
+            continueToShipment();
+            return;
+        }
 
-try {
-const formData = new FormData(form);
+        if (!validateCurrentStep()) {
+            return;
+        }
 
-const response = await fetch("/", {
-method: "POST",
-headers: {
-"Content-Type": "application/x-www-form-urlencoded"
-},
-body: new URLSearchParams(formData).toString()
-});
+        errorMessage.hidden = true;
 
-if (!response.ok) {
-throw new Error("Form submission failed.");
-}
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.textContent;
 
-form.hidden = true;
-successMessage.hidden = false;
+        if (submitButton.disabled) return;
+        submitButton.disabled = true;
+        backButton.disabled = true;
+        submitButton.textContent = "Submitting...";
 
-if (privacyNotice) {
-privacyNotice.hidden = true;
-}
+        try {
+            const formData = new FormData(form);
 
-if (progressFill) {
-progressFill.style.width = "100%";
-}
+            const response = await fetch("/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams(formData).toString()
+            });
 
-progressLabels.forEach(label => {
-label.classList.add("active");
-});
+            if (!response.ok) {
+                throw new Error("Form submission failed.");
+            }
 
-} catch (error) {
-errorMessage.hidden = false;
-errorMessage.scrollIntoView({
-behavior: "smooth",
-block: "center"
-});
+            form.hidden = true;
+            successMessage.hidden = false;
+            successMessage.focus();
 
-submitButton.disabled = false;
-submitButton.textContent = originalButtonText;
-}
-});
+            if (privacyNotice) {
+                privacyNotice.hidden = true;
+            }
 
-showStep(1);
+            if (progressFill) {
+                progressFill.style.width = "100%";
+            }
+
+            progressLabels.forEach(label => {
+                label.removeAttribute("aria-current");
+                label.classList.add("active");
+            });
+
+        } catch (error) {
+            errorMessage.hidden = false;
+            errorMessage.scrollIntoView({
+                behavior: "auto",
+                block: "center"
+            });
+
+            backButton.disabled = false;
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+        }
+    });
+
+    showStep(1);
 });

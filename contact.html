@@ -4,34 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Contact AMS Logistics for a freight transportation quote request.">
+<meta name="description" content="Try the AMS Logistics LLC two-step quote form for nationwide cargo van and box truck shipments. This portfolio demo uses fictional contact details.">
 <meta name="theme-color" content="#10243D">
-<title>Contact | AMS Logistics LLC</title>
+<title>Request a Freight Quote | Contact AMS Logistics LLC</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="site-header">
 <div class="nav-container">
 <a href="index.html" class="logo" aria-label="AMS Logistics Home">
-<img src="images/logo.svg" alt="AMS Logistics">
+<img src="images/logo.svg" width="520" height="120" alt="AMS Logistics">
 </a>
 <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
 aria-expanded="false" aria-controls="nav-menu">☰</button>
 <nav class="nav-menu" id="nav-menu">
 <a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="services.html">Services</a>
-<a href="fleet.html">Fleet</a>
-<a href="service-areas.html">Service Areas</a>
-<a href="contact.html" class="active">Contact</a>
-<a href="index.html#quote-form" class="nav-cta">Request a Quote</a>
+<a href="contact.html" class="active" aria-current="page">Contact</a>
+<a href="#quote-form" class="nav-cta">Request a Quote</a>
 </nav>
 </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="page-hero">
 <div class="container">
 <span class="eyebrow eyebrow-light">CONTACT US</span>
@@ -105,7 +102,7 @@ transportation requirements.
 
 <form name="quote-request-contact" method="POST"
 data-netlify="true" netlify-honeypot="bot-field"
-data-quote-form>
+aria-label="Freight quote request" data-quote-form novalidate>
 
 <input type="hidden" name="form-name" value="quote-request-contact">
 
@@ -172,9 +169,7 @@ Continue to Shipment Details
 <select id="vehicle-type" name="vehicle-type" required>
 <option value="">Select a vehicle</option>
 <option value="Cargo Van">Cargo Van</option>
-<option value="Sprinter Van">Sprinter Van</option>
 <option value="Box Truck">Box Truck</option>
-<option value="Straight Truck">Straight Truck</option>
 </select>
 </div>
 
@@ -211,7 +206,7 @@ Submit Quote Request
 <div class="form-error" role="alert" hidden>
 Your request could not be submitted. Please try again.
 </div>
-<div class="form-success" id="form-success" hidden>
+<div class="form-success" role="status" tabindex="-1" id="form-success" hidden>
 <h3>Request Submitted</h3>
 <p>
 Your quote request has been submitted successfully.
@@ -223,3 +218,18 @@ Information submitted through this form is intended
 to be used to respond to quote requests.
 </p>
 </div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <p>&copy; 2026 AMS Logistics LLC. Portfolio demonstration only.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

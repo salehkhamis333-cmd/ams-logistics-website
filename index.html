@@ -6,11 +6,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Reliable, technology-driven expedited freight transportation solutions for businesses across the United States.">
+    <meta name="description" content="Explore nationwide expedited freight services, compare cargo vans and box trucks, and try a sample quote request in this AMS Logistics LLC portfolio demo.">
 
     <meta name="theme-color" content="#10243D">
 
-    <title>AMS Logistics LLC | Expedited Freight Transportation</title>
+    <title>Nationwide Expedited Freight | AMS Logistics LLC</title>
 
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
@@ -18,6 +18,7 @@
 </head>
 
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
     <!-- HEADER AND NAVIGATION -->
 
@@ -26,7 +27,7 @@
         <div class="nav-container">
 
             <a href="index.html" class="logo" aria-label="AMS Logistics Home">
-                <img src="images/logo.svg" alt="AMS Logistics">
+                <img src="images/logo.svg" width="520" height="120" alt="AMS Logistics">
             </a>
 
             <button class="menu-toggle"
@@ -39,15 +40,7 @@
 
             <nav class="nav-menu" id="nav-menu">
 
-                <a href="index.html" class="active">Home</a>
-
-                <a href="about.html">About</a>
-
-                <a href="services.html">Services</a>
-
-                <a href="fleet.html">Fleet</a>
-
-                <a href="service-areas.html">Service Areas</a>
+                <a href="index.html" class="active" aria-current="page">Home</a>
 
                 <a href="contact.html">Contact</a>
 
@@ -64,7 +57,7 @@
 
     <!-- HOMEPAGE HERO SECTION -->
 
-    <main>
+    <main id="main" tabindex="-1">
 
         <section class="hero-section">
 
@@ -84,9 +77,7 @@
                     </h1>
 
                     <p>
-                        Reliable, technology-driven expedited
-                        transportation solutions for businesses
-                        across the United States.
+                        AMS Logistics LLC moves time-sensitive freight across the United States by cargo van and box truck.
                     </p>
 
                     <div class="hero-buttons">
@@ -95,7 +86,7 @@
                             Request a Quote
                         </a>
 
-                        <a href="services.html" class="btn btn-secondary">
+                        <a href="#services" class="btn btn-secondary">
                             Explore Our Services
                         </a>
 
@@ -108,10 +99,12 @@
 
                 <div class="hero-image">
 
-                    <img
-                        src="images/hero.jpg"
-                        alt="Commercial cargo vans and box trucks representing expedited freight transportation"
-                    >
+                    <picture>
+                        <source type="image/webp" srcset="images/hero-640.webp 640w, images/hero-1024.webp 1024w"
+                                sizes="(max-width: 480px) 92vw, (max-width: 900px) 90vw, 600px">
+                        <img src="images/hero.jpg" width="1024" height="683" fetchpriority="high"
+                            alt="White cargo van and box truck parked outside a warehouse">
+                    </picture>
 
                     <div class="hero-image-overlay"></div>
 
@@ -128,7 +121,7 @@
                     <span class="eyebrow">WHAT WE DO</span>
                     <h2 class="section-title">Expedited Transportation Solutions</h2>
                     <p class="section-description">
-                        Flexible transportation solutions designed to support business shipping needs across the United States.
+                        We coordinate pickups and deliveries with our own fleet and independent owner-operators.
                     </p>
                 </div>
 
@@ -136,22 +129,22 @@
                     <article class="service-card">
                         <div class="service-number">01</div>
                         <h3>Expedited Freight Transportation</h3>
-                        <p>Time-sensitive freight transportation solutions for businesses requiring responsive and dependable service.</p>
-                        <a href="services.html">Explore service →</a>
+                        <p>Move urgent parts and supplies directly from pickup to delivery.</p>
+                        <a href="#quote-form">Request a Quote →</a>
                     </article>
 
                     <article class="service-card">
                         <div class="service-number">02</div>
                         <h3>Time-Critical Deliveries</h3>
-                        <p>Transportation support for shipments with important delivery schedules and changing business priorities.</p>
-                        <a href="services.html">Explore service →</a>
+                        <p>Plan pickup and delivery around a production deadline or a scheduled receiving window.</p>
+                        <a href="#quote-form">Request a Quote →</a>
                     </article>
 
                     <article class="service-card">
                         <div class="service-number">03</div>
                         <h3>Dedicated Transportation</h3>
-                        <p>Dedicated transportation arrangements designed around specific business shipping requirements.</p>
-                        <a href="services.html">Explore service →</a>
+                        <p>Reserve a vehicle for a single shipment or a recurring business route.</p>
+                        <a href="#quote-form">Request a Quote →</a>
                     </article>
                 </div>
             </div>
@@ -162,82 +155,93 @@
             <div class="container">
                 <div class="section-heading">
                     <span class="eyebrow">OUR FLEET</span>
-                    <h2 class="section-title">Transportation Options for Different Freight Needs</h2>
+                    <h2 class="section-title">Cargo Vans and Box Trucks</h2>
                     <p class="section-description">
-                        A range of vehicle categories to support different shipment requirements.
+                        Choose a vehicle based on the size, weight and loading needs of your freight.
                     </p>
                 </div>
 
-                <div class="fleet-grid">
-                    <article class="fleet-card">
-                        <div class="fleet-placeholder">
-                        <img src="images/cargo.jpg" alt="Cargo Van">
-                        </div>
-                        <div class="fleet-card-content">
+                <div class="fleet-detail-grid">
+                    <article class="fleet-detail-card">
+                        <img src="images/cargo.jpg" width="738" height="416" alt="Cargo van" loading="lazy">
+                        <div class="fleet-detail-content">
                             <h3>Cargo Vans</h3>
-                            <p>For smaller shipments and flexible transportation needs.</p>
+                            <p>For small, time-sensitive shipments such as replacement parts or boxed supplies.</p>
+                            <details>
+                                <summary aria-label="View details for cargo vans">View details <span aria-hidden="true">+</span></summary>
+                                <div class="fleet-extra">Include the number of pieces, their dimensions and total weight so we can check that the load fits through the van doors.</div>
+                            </details>
                         </div>
                     </article>
 
-                    <article class="fleet-card">
-                        <div class="fleet-placeholder">
-                        <img src="images/sprinter.jpg" alt="Sprinter Vans">
-                        </div>
-
-                        <div class="fleet-card-content">
-                            <h3>Sprinter Vans</h3>
-                            <p>For versatile expedited freight transportation.</p>
-                        </div>
-                    </article>
-
-                    <article class="fleet-card">
-                        <div class="fleet-placeholder">
-                        <img src="images/box.jpg" alt="Box truck">
-                        </div>
-
-                        <div class="fleet-card-content">
+                    <article class="fleet-detail-card">
+                        <img src="images/box.jpg" width="548" height="364" alt="Box truck" loading="lazy">
+                        <div class="fleet-detail-content">
                             <h3>Box Trucks</h3>
-                            <p>For shipments requiring a larger vehicle category.</p>
+                            <p>For larger shipments that need enclosed space, including palletized freight.</p>
+                            <details>
+                                <summary aria-label="View details for box trucks">View details <span aria-hidden="true">+</span></summary>
+                                <div class="fleet-extra">Include pallet dimensions and weight, and tell us whether the pickup and delivery sites have loading docks or need a liftgate.</div>
+                            </details>
                         </div>
                     </article>
-
-                    <article class="fleet-card">
-                        <div class="fleet-placeholder">
-                        <img src="images/straight.jpg" alt="Straight Trucks">
-                        </div>
-
-                            <div class="fleet-card-content">
-                            <h3>Straight Trucks</h3>
-                            <p>For freight transportation with different space requirements.</p>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="section-action">
-                    <a href="fleet.html" class="btn btn-secondary">Explore Our Fleet</a>
                 </div>
             </div>
         </section>
 
         <!-- NATIONWIDE COVERAGE -->
-        <section class="coverage-section">
+        <section class="coverage-section" id="coverage">
             <div class="container coverage-content">
                 <div>
                     <span class="eyebrow eyebrow-light">SERVICE AREAS</span>
                     <h2>Nationwide Coverage Across the United States</h2>
                     <p>
-                        AMS Logistics is presented as a nationwide transportation portfolio concept, focused on supporting business freight needs across the United States.
+                        Share your pickup and delivery locations and preferred pickup date. We’ll confirm route availability and the right vehicle for your shipment.
                     </p>
-                    <a href="service-areas.html" class="btn btn-primary">Explore Service Areas</a>
+                    <a href="#quote-form" class="btn btn-primary">Request a Quote</a>
                 </div>
                 <div class="coverage-visual">
-                    <span>UNITED STATES</span>
-                    <strong>Nationwide Coverage</strong>
+                    <svg class="usa-map" viewBox="0 0 800 500"
+                    role="img" aria-labelledby="usa-map-title usa-map-desc">
+                    <title id="usa-map-title">Illustrative map of the contiguous United States</title>
+                    <desc id="usa-map-desc">
+                    A simplified outline of the contiguous United States
+                    representing the nationwide coverage concept.
+                    </desc>
+                    <path d="M75 105
+                    L120 88 170 96 205 85 248 94 285 85
+                    325 92 360 82 405 91 445 85 480 97
+                    520 91 560 104 600 98 642 117 680 130
+                    705 155 690 185 700 208 680 228
+                    670 260 648 279 640 310 615 325
+                    595 355 570 365 550 390 520 398
+                    495 385 475 365 450 355 425 370
+                    400 365 380 350 355 365 335 355
+                    315 335 290 340 270 325 245 330
+                    225 315 205 300 185 290 165 265
+                    145 245 130 220 115 200 100 175
+                    85 150 75 125 Z"
+                    fill="#E8EEF5" stroke="#10243D"
+                    stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M130 220 L220 210 310 220 400 210
+                    490 220 580 210 680 228"
+                    fill="none" stroke="#F28C28"
+                    stroke-width="5" stroke-linecap="round"
+                    stroke-dasharray="10 12"/>
+                    <circle cx="130" cy="220" r="9" fill="#F28C28"/>
+                    <circle cx="400" cy="210" r="9" fill="#F28C28"/>
+                    <circle cx="680" cy="228" r="9" fill="#F28C28"/>
+                    <text x="400" y="455" text-anchor="middle"
+                    fill="#D1DCE8" font-size="18"
+                    font-family="Arial, sans-serif">
+                    UNITED STATES
+                    </text>
+                    </svg>
                 </div>
             </div>
         </section>
 
-        <!-- HOMEPAGE QUOTE FORM PLACEHOLDER -->
+        <!-- HOMEPAGE QUOTE FORM -->
         
 <section class="section section-light" id="quote-form">
 <div class="container quote-container">
@@ -268,7 +272,7 @@ Complete the following steps to provide your transportation requirements.
 
 <form name="quote-request-home" method="POST"
 data-netlify="true" netlify-honeypot="bot-field"
-data-quote-form>
+aria-label="Freight quote request" data-quote-form novalidate>
 
 <input type="hidden" name="form-name" value="quote-request-home">
 
@@ -282,29 +286,29 @@ data-quote-form>
 <h3>Contact and Route</h3>
 
 <div class="form-field">
-<label>Full Name *</label>
-<input type="text" name="full-name" autocomplete="name" required>
+<label for="full-name">Full Name *</label>
+<input type="text" id="full-name" name="full-name" autocomplete="name" required>
 </div>
 <div class="form-field">
-<label>Company Name</label>
-<input type="text" name="company-name" autocomplete="organization">
+<label for="company-name">Company Name</label>
+<input type="text" id="company-name" name="company-name" autocomplete="organization">
 </div>
 <div class="form-field">
-<label>Business Email *</label>
-<input type="email" name="business-email" autocomplete="email" required>
+<label for="business-email">Business Email *</label>
+<input type="email" id="business-email" name="business-email" autocomplete="email" required>
 </div>
 <div class="form-field">
-<label>Phone Number *</label>
-<input type="tel" name="phone" autocomplete="tel" required>
+<label for="phone">Phone Number *</label>
+<input type="tel" id="phone" name="phone" autocomplete="tel" required>
 </div>
 <div class="form-field">
-<label>Pickup Location *</label>
-<input type="text" name="pickup-location"
+<label for="pickup-location">Pickup Location *</label>
+<input type="text" id="pickup-location" name="pickup-location"
 placeholder="City, State or ZIP code" required>
 </div>
 <div class="form-field">
-<label>Delivery Location *</label>
-<input type="text" name="delivery-location"
+<label for="delivery-location">Delivery Location *</label>
+<input type="text" id="delivery-location" name="delivery-location"
 placeholder="City, State or ZIP code" required>
 </div>
 
@@ -317,31 +321,29 @@ Continue to Shipment Details
 <h3>Shipment Details</h3>
 
 <div class="form-field">
-<label>Pickup Date *</label>
-<input type="date" name="pickup-date" required>
+<label for="pickup-date">Pickup Date *</label>
+<input type="date" id="pickup-date" name="pickup-date" required>
 </div>
 <div class="form-field">
-<label>Vehicle Type *</label>
-<select name="vehicle-type" required>
+<label for="vehicle-type">Vehicle Type *</label>
+<select id="vehicle-type" name="vehicle-type" required>
 <option value="">Select a vehicle</option>
 <option>Cargo Van</option>
-<option>Sprinter Van</option>
 <option>Box Truck</option>
-<option>Straight Truck</option>
 </select>
 </div>
 <div class="form-field">
-<label>Freight Description *</label>
-<textarea name="freight-description" rows="4" required></textarea>
+<label for="freight-description">Freight Description *</label>
+<textarea id="freight-description" name="freight-description" rows="4" required></textarea>
 </div>
 <div class="form-field">
-<label>Weight / Dimensions</label>
-<input type="text" name="weight-dimensions"
+<label for="weight-dimensions">Weight / Dimensions</label>
+<input type="text" id="weight-dimensions" name="weight-dimensions"
 placeholder="Optional">
 </div>
 <div class="form-field">
-<label>Additional Instructions</label>
-<textarea name="additional-instructions"
+<label for="additional-instructions">Additional Instructions</label>
+<textarea id="additional-instructions" name="additional-instructions"
 rows="3" placeholder="Optional"></textarea>
 </div>
 
@@ -352,7 +354,7 @@ rows="3" placeholder="Optional"></textarea>
 </div>
 </form>
 
-<div class="form-success" hidden>
+<div class="form-success" role="status" tabindex="-1" hidden>
 <h3>Request Submitted</h3>
 <p>Your quote request has been submitted successfully.</p>
 </div>
@@ -377,7 +379,7 @@ to be used to respond to quote requests.
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <img src="images/logo.svg" alt="AMS Logistics" class="footer-logo">
+                    <img src="images/logo.svg" width="520" height="120" alt="AMS Logistics" class="footer-logo">
                     <p class="footer-description">
                         A transportation portfolio concept focused on reliable,
                         technology-driven expedited freight solutions across the United States.
@@ -388,10 +390,9 @@ to be used to respond to quote requests.
                     <h3 class="footer-heading">Quick Links</h3>
                     <nav class="footer-links" aria-label="Footer navigation">
                         <a href="index.html">Home</a>
-                        <a href="about.html">About</a>
-                        <a href="services.html">Services</a>
-                        <a href="fleet.html">Fleet</a>
-                        <a href="service-areas.html">Service Areas</a>
+                        <a href="#services">Services</a>
+                        <a href="#fleet-preview">Fleet</a>
+                        <a href="#coverage">Service Areas</a>
                         <a href="contact.html">Contact</a>
                     </nav>
                 </div>
@@ -419,9 +420,6 @@ to be used to respond to quote requests.
         </div>
     </footer>
 
-
-    <!-- FOOTER AND REMAINING HOMEPAGE SECTIONS
-         WILL BE ADDED IN THE NEXT DEVELOPMENT STEPS -->
 
 
     <script src="js/script.js"></script>
